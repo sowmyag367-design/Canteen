@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Food</title>
+</head>
+
+<body style="text-align:center; font-family:Arial; background:#f0fff0;">
+
+<h1>🍴 Welcome Student</h1>
+<h3>Eat Well 😋</h3>
+
+<p>
+Name: <input type="text" id="name" placeholder="Enter your name">
+</p>
+
+<div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+
+<div style="border:2px solid green; padding:10px; background:white;">
+<img src="idli.jpg" width="120"><br>
+Idli ₹30<br>
+<input type="number" id="idli" value="0">
+</div>
+
+<div style="border:2px solid green; padding:10px; background:white;">
+<img src="dosa.jpg" width="120"><br>
+Dosa ₹50<br>
+<input type="number" id="dosa" value="0">
+</div>
+
+<div style="border:2px solid green; padding:10px; background:white;">
+<img src="tea.jpg" width="120"><br>
+Tea ₹10<br>
+<input type="number" id="tea" value="0">
+</div>
+
+</div>
+
+<br>
+
+<button onclick="placeOrder()" style="padding:10px; background:green; color:white;">
+Place Order
+</button>
+
+<h2 id="bill"></h2>
+
+<script>
+function placeOrder(){
+
+let name = document.getElementById("name").value;
+
+if(name==""){
+alert("Enter name!");
+return;
+}
+
+let idli = parseInt(document.getElementById("idli").value)||0;
+let dosa = parseInt(document.getElementById("dosa").value)||0;
+let tea = parseInt(document.getElementById("tea").value)||0;
+
+let total = idli*30 + dosa*50 + tea*10;
+
+let time = new Date().toLocaleString();
+
+let order = {name,time,idli,dosa,tea,total};
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+orders.push(order);
+localStorage.setItem("orders", JSON.stringify(orders));
+
+// ✅ Show bill + thank you
+document.getElementById("bill").innerHTML =
+"Total: ₹" + total + "<br>Thank you for your order 😊";
+
+// ✅ Auto redirect after 4 seconds
+setTimeout(function(){
+    window.location.href = "login.html";
+}, 4000);
+
+}
+</script>
+
+</body>
+</html>

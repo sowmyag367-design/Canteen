@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Canteen Login</title>
+</head>
+
+<body style="
+margin:0;
+font-family:Arial;
+background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');
+background-size:cover;
+background-position:center;
+">
+
+<!-- Dark overlay -->
+<div style="
+background:rgba(0,0,0,0.6);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+">
+
+<!-- Card -->
+<div style="
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:300px;
+box-shadow:0 0 20px black;
+">
+
+<h1 style="color:#ff6600;">🍽 Canteen</h1>
+
+<h3 style="color:#333;">Welcome! 😊</h3>
+<p style="color:gray;">Eat Well • Stay Happy 😋</p>
+
+<br>
+
+<button onclick="goStudent()" 
+style="
+padding:12px 20px;
+background:green;
+color:white;
+border:none;
+border-radius:10px;
+width:100%;
+font-size:16px;
+">
+👨‍🎓 Student Login
+</button>
+
+<br><br>
+
+<button onclick="goCanteen()" 
+style="
+padding:12px 20px;
+background:orange;
+color:white;
+border:none;
+border-radius:10px;
+width:100%;
+font-size:16px;
+">
+👨‍🍳 Canteen Login
+</button>
+
+</div>
+</div>
+
+<script>
+function goStudent() {
+    window.location.href = "index.html";
+}
+
+function goCanteen() {
+    let pass = prompt("Enter Canteen Password:");
+
+    if(pass === "1234"){
+        window.location.href = "orders.html";
+    } else {
+        alert("Wrong Password ❌");
+    }
+}
+</script>
+
+</body>
+</html>

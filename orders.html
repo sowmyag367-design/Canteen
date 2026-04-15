@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Canteen Dashboard</title>
+</head>
+
+<body style="text-align:center; font-family:Arial; background:#fff5e6;">
+
+<h1>👨‍🍳 Canteen Dashboard</h1>
+<h3>Orders List</h3>
+
+<div id="orderList"></div>
+
+<br>
+<button onclick="window.location.href='login.html'">Logout</button>
+
+<script>
+function displayOrders(){
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let output="";
+
+if(orders.length==0){
+output="<h3>No Orders ❌</h3>";
+}else{
+orders.forEach((o,i)=>{
+output+=`
+<div style="border:1px solid black; margin:10px; padding:10px;">
+<b>${o.name}</b><br>
+Time: ${o.time}<br>
+Idli:${o.idli} Dosa:${o.dosa} Tea:${o.tea}<br>
+Total: ₹${o.total}<br>
+<button onclick="deleteOrder(${i})">Done/Delete</button>
+</div>
+`;
+});
+}
+
+document.getElementById("orderList").innerHTML=output;
+}
+
+function deleteOrder(i){
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+orders.splice(i,1);
+localStorage.setItem("orders", JSON.stringify(orders));
+displayOrders();
+}
+
+displayOrders();
+</script>
+
+</body>
+</html>
